@@ -269,6 +269,46 @@ sh work/build_simulator.sh
 - 全屏显示。
 - 隐藏状态栏。
 
+### Simulator 排障
+
+如果 `sh work/build_simulator.sh` 能构建成功，但运行 `simctl` 或 Xcode 启动模拟器时报类似错误：
+
+```text
+CoreSimulatorService connection became invalid
+Error opening log file ... Operation not permitted
+unable to find utility "simctl"
+```
+
+优先检查：
+
+1. 系统是否已经切到完整 Xcode：
+
+   ```sh
+   xcode-select -p
+   sudo xcode-select -s /Applications/Xcode.app/Contents/Developer
+   ```
+
+2. Xcode 是否完成首次启动和许可确认：
+
+   ```sh
+   xcodebuild -license check
+   xcodebuild -checkFirstLaunchStatus
+   ```
+
+3. Xcode 里是否安装了 iOS Simulator Runtime：
+   - 打开 Xcode。
+   - 进入 Settings / Platforms。
+   - 确认 iOS runtime 已安装。
+
+4. 重新打开 Simulator：
+
+   ```sh
+   open /Applications/Xcode.app/Contents/Developer/Applications/Simulator.app
+   xcrun simctl list devices available
+   ```
+
+当前 Codex 沙盒里已经验证过：完整 Xcode 26.5 可以成功编译 iOS Simulator 包，但由于沙盒无法写入 `~/Library/Logs/CoreSimulator`，真实 Simulator 启动和截图验收仍需要在本机正常的 Xcode/Simulator 环境中完成。
+
 ## 视觉预览
 
 `ContentView` 提供了几个固定横屏尺寸和固定牌局状态的 SwiftUI Preview：
