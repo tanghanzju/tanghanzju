@@ -41,6 +41,15 @@ swiftc -parse-as-library -module-cache-path work/module-cache \
   -o "$CHECK_OUTPUT_DIR/project-config-smoke-test"
 "$CHECK_OUTPUT_DIR/project-config-smoke-test"
 
+echo "Running preview state smoke test..."
+swiftc -parse-as-library -module-cache-path work/module-cache \
+  SkillDouDiZhu/Models.swift \
+  SkillDouDiZhu/GameEngine.swift \
+  SkillDouDiZhu/AIPlayer.swift \
+  work/PreviewStateSmokeTest.swift \
+  -o "$CHECK_OUTPUT_DIR/preview-state-smoke-test"
+"$CHECK_OUTPUT_DIR/preview-state-smoke-test"
+
 echo "Running bidding smoke test..."
 swiftc -parse-as-library -module-cache-path work/module-cache \
   SkillDouDiZhu/Models.swift \

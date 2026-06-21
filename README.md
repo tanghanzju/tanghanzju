@@ -205,12 +205,11 @@ case finished(String)
 
 1. 先用完整 Xcode 跑起来，确认模拟器横屏真实画面。
 2. 在 Xcode Canvas 看三种固定预览，微调 UI 间距、字号、遮挡。
-3. 补 `PreviewStateSmokeTest.swift`，锁住三种固定预览的关键状态。
-4. 做技能系统的数据模型，但先不接 UI。
-5. 做开局 3 选 1 技能选择弹层。
-6. 先实现“换牌”和“看底牌”这类不改牌型规则的技能。
-7. 再实现“癞子”这类会影响 `RuleEngine.analyze` 的技能。
-8. 最后让 AI 认识技能，不要第一版技能就强行做智能策略。
+3. 做技能系统的数据模型，但先不接 UI。
+4. 做开局 3 选 1 技能选择弹层。
+5. 先实现“换牌”和“看底牌”这类不改牌型规则的技能。
+6. 再实现“癞子”这类会影响 `RuleEngine.analyze` 的技能。
+7. 最后让 AI 认识技能，不要第一版技能就强行做智能策略。
 
 ## 已知限制
 
@@ -315,10 +314,11 @@ sh work/run_checks.sh
 - `AutoGameSmokeTest.swift`
 - `LayoutSmokeTest.swift`
 - `ProjectConfigSmokeTest.swift`
+- `PreviewStateSmokeTest.swift`
 - `BiddingSmokeTest.swift`
 - `RoundDisplaySmokeTest.swift`
 - `HandSortSmokeTest.swift`
 - `ScoreResetSmokeTest.swift`
 - `ScoringSmokeTest.swift`
 
-这些测试覆盖规则、AI、自动对局、横屏布局预算、工程横屏配置、叫地主流局、回合展示、排序、积分清零和计分。
+这些测试覆盖规则、AI、自动对局、横屏布局预算、工程横屏配置、固定预览状态、叫地主流局、回合展示、排序、积分清零和计分。
