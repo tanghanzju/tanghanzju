@@ -1,0 +1,6 @@
+DerivedData/
+*.xcuserstate
+*.xcuserdata/
+
+work/module-cache/
+work/*-smoke-test
