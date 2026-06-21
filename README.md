@@ -260,7 +260,7 @@ SkillDouDiZhu.xcodeproj
 sh work/build_simulator.sh
 ```
 
-如果系统尚未选择完整 Xcode，脚本会提示如何用 `xcode-select` 切换。
+脚本会优先使用当前 `xcode-select` 指向的开发工具；如果系统仍指向 Command Line Tools，但 `/Applications/Xcode.app` 已安装，脚本会自动用这个完整 Xcode 构建，并把 DerivedData 放到 `work/DerivedData`。
 
 工程已配置：
 
