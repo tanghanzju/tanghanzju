@@ -23,7 +23,7 @@ final class GameStore: ObservableObject {
     @Published var lastSettlement: Settlement?
     @Published var hintCursor: Int = 0
     @Published var gameVersion: Int = 0
-    @Published var handSortDescending: Bool = false
+    @Published var handSortDescending: Bool = true
     @Published var multiplier: Int = 1
 
     private let ai = AIPlayer()
@@ -398,7 +398,11 @@ final class GameStore: ObservableObject {
 
     private func loadLocalProgress() {
         let defaults = UserDefaults.standard
-        handSortDescending = defaults.bool(forKey: StorageKey.handSortDescending)
+        if defaults.object(forKey: StorageKey.handSortDescending) != nil {
+            handSortDescending = defaults.bool(forKey: StorageKey.handSortDescending)
+        } else {
+            handSortDescending = true
+        }
         for seat in Seat.allCases {
             let key = StorageKey.scorePrefix + "\(seat.rawValue)"
             if defaults.object(forKey: key) != nil {
@@ -460,7 +464,7 @@ struct AISnapshot {
 extension GameStore {
     static func previewBidding() -> GameStore {
         let store = GameStore()
-        store.players[.bottom]?.hand = RuleEngine.sorted([
+        store.players[.bottom]?.hand = displaySorted([
             previewCard(.three), previewCard(.four), previewCard(.five), previewCard(.six), previewCard(.seven),
             previewCard(.eight), previewCard(.nine), previewCard(.ten), previewCard(.jack), previewCard(.queen),
             previewCard(.queen, .heart), previewCard(.king), previewCard(.ace), previewCard(.ace, .heart),
@@ -487,7 +491,7 @@ extension GameStore {
         store.message = "左侧AI出了 对子"
         store.players = [
             .bottom: PlayerState(
-                hand: RuleEngine.sorted([
+                hand: displaySorted([
                     previewCard(.three), previewCard(.three, .heart), previewCard(.five), previewCard(.six), previewCard(.seven),
                     previewCard(.eight), previewCard(.nine), previewCard(.ten), previewCard(.jack), previewCard(.queen),
                     previewCard(.king), previewCard(.ace), previewCard(.two), previewCard(.smallJoker, .joker)
@@ -527,5 +531,9 @@ extension GameStore {
 
     private static func previewCard(_ rank: Rank, _ suit: Suit = .spade) -> Card {
         RuleEngine.deck().first { $0.rank == rank && $0.suit == suit } ?? Card(id: "preview-\(rank.rawValue)-\(suit.rawValue)", rank: rank, suit: suit)
+    }
+
+    private static func displaySorted(_ cards: [Card]) -> [Card] {
+        Array(RuleEngine.sorted(cards).reversed())
     }
 }

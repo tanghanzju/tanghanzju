@@ -228,26 +228,37 @@ struct ContentView: View {
         let compact = isCompact(size: size)
         let player = store.players[seat] ?? PlayerState()
         return VStack(spacing: compact ? 6 : 10) {
-            HStack {
-                AvatarView(seat: seat, role: player.role, isActive: store.currentTurn == seat)
-                VStack(alignment: .leading, spacing: 2) {
+            if compact {
+                VStack(spacing: 4) {
+                    AvatarView(seat: seat, role: player.role, isActive: store.currentTurn == seat)
                     Text(seat.name)
-                        .font((compact ? Font.subheadline : Font.headline).weight(.bold))
-                    roleBadge(player.role, compact: compact)
+                        .font(.system(size: 13, weight: .bold, design: .rounded))
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.75)
+                    roleBadge(player.role, compact: true)
                 }
-                Spacer()
-            }
-            HStack(spacing: -10) {
-                ForEach(0..<min(player.hand.count, compact ? 8 : 12), id: \.self) { _ in
-                    CardBack(width: compact ? 22 : 28, height: compact ? 30 : 40)
+                .frame(maxWidth: .infinity)
+            } else {
+                HStack {
+                    AvatarView(seat: seat, role: player.role, isActive: store.currentTurn == seat)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(seat.name)
+                            .font(Font.headline.weight(.bold))
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.8)
+                        roleBadge(player.role, compact: false)
+                    }
+                    Spacer()
                 }
             }
-            Text(remainingText(player.hand.count))
-                .font(.system(size: compact ? 15 : 18, weight: .black, design: .rounded))
-                .foregroundStyle(remainingColor(player.hand.count))
-                .padding(.horizontal, compact ? 8 : 10)
-                .padding(.vertical, compact ? 4 : 5)
-                .background(remainingColor(player.hand.count).opacity(player.hand.count <= 2 ? 0.18 : 0), in: Capsule())
+            HStack(spacing: compact ? 8 : 10) {
+                CardBack(width: compact ? 26 : 32, height: compact ? 36 : 46)
+                Text("\(player.hand.count)")
+                    .font(.system(size: compact ? 18 : 22, weight: .black, design: .rounded))
+                    .monospacedDigit()
+                    .foregroundStyle(remainingColor(player.hand.count))
+                    .frame(minWidth: compact ? 26 : 32, alignment: .leading)
+            }
             Spacer(minLength: 0)
         }
         .foregroundStyle(.white)
